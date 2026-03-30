@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reformei.AI — Design de Interiores com IA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Nunito:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --verde: #1A6358;
+      --verde-medio: #2A8A73;
+      --verde-claro: #D6EDE8;
+      --verde-hover: #145048;
+      --creme: #F0EFEB;
+      --creme-escuro: #E2E0DA;
+      --carvao: #1C1C1A;
+      --cinza: #7A7870;
+      --cinza-claro: #B8B6B0;
+      --ocre: #C88400;
+      --ocre-claro: #F9E07A;
+      --branco: #FAFAF8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--creme);
+      color: var(--carvao);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 0 5%;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(240, 239, 235, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(26, 99, 88, 0.08);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+    }
+
+    .nav-wordmark {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--verde);
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--cinza);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--verde);
+    }
+
+    .nav-cta {
+      background: var(--verde);
+      color: var(--creme) !important;
+      padding: 9px 22px;
+      border-radius: 100px;
+      font-size: 13px !important;
+      font-weight: 700 !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--verde-hover) !important;
+      color: var(--creme) !important;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      padding: 120px 5% 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: 'Reformei';
+      position: absolute;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(120px, 18vw, 220px);
+      font-weight: 900;
+      color: rgba(26, 99, 88, 0.04);
+      bottom: -20px;
+      right: -40px;
+      white-space: nowrap;
+      pointer-events: none;
+      line-height: 1;
+      letter-spacing: -6px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--verde-claro);
+      color: var(--verde);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 100px;
+      letter-spacing: 0.04em;
+      margin-bottom: 20px;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--verde);
+      border-radius: 50%;
+      animation: pulse 2s ease infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.5;
+        transform: scale(0.8);
+      }
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(40px, 5.5vw, 72px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+      color: var(--carvao);
+      margin-bottom: 24px;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--verde);
+    }
+
+    .hero-sub {
+      font-size: clamp(16px, 1.8vw, 19px);
+      color: var(--cinza);
+      line-height: 1.65;
+      font-weight: 500;
+      max-width: 480px;
+      margin-bottom: 36px;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+
+    .btn-primary {
+      background: var(--verde);
+      color: var(--creme);
+      font-family: 'Nunito', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 15px 32px;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.15s;
+      letter-spacing: 0.01em;
+    }
+
+    .btn-primary:hover {
+      background: var(--verde-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--verde);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap 0.2s;
+    }
+
+    .btn-secondary:hover {
+      gap: 10px;
+    }
+
+    .hero-trust {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 28px;
+      font-size: 12.5px;
+      color: var(--cinza-claro);
+      font-weight: 600;
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+
+    .stars {
+      color: var(--ocre);
+      letter-spacing: -2px;
+    }
+
+    /* HERO VISUAL — slider antes/depois */
+    .hero-visual {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      background: var(--verde-claro);
+      cursor: col-resize;
+      user-select: none;
+      box-shadow: 0 32px 80px rgba(26, 99, 88, 0.18), 0 8px 24px rgba(0, 0, 0, 0.06);
+      animation: fadeUp 0.7s 0.15s ease both;
+      max-height: 560px;
+    }
+
+    .before-img,
+    .after-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* OVERLAY LABELS */
+    .before-label,
+    .after-label {
+      position: absolute;
+      top: 20px;
+      background: rgba(255, 255, 255, 0.92);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 100px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
+    .before-label {
+      left: 16px;
+      color: var(--cinza);
+    }
+
+    .after-label {
+      right: 16px;
+      color: var(--verde);
+    }
+
+    /* SLIDER HANDLE */
+    .slider-track {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: white;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 10;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+      transition: left 0s;
+    }
+
+    .slider-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+      pointer-events: none;
+    }
+
+    .slider-arrows {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      color: var(--verde);
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    /* CLIP para o after */
+    .after-clip {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 50% 0 0);
+      transition: clip-path 0s;
+    }
+
+    /* ── COMO FUNCIONA ── */
+    .section-como {
+      padding: 100px 5%;
+      background: var(--branco);
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--verde);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 2px;
+      background: var(--verde);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      color: var(--carvao);
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 17px;
+      color: var(--cinza);
+      line-height: 1.65;
+      font-weight: 500;
+      max-width: 520px;
+      margin-bottom: 60px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      counter-reset: step;
+    }
+
+    .step {
+      padding: 36px 28px;
+      background: var(--creme);
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .step:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 48px rgba(26, 99, 88, 0.1);
+    }
+
+    .step-number {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 80px;
+      font-weight: 900;
+      color: var(--verde-claro);
+      position: absolute;
+      top: -16px;
+      right: 16px;
+      line-height: 1;
+      pointer-events: none;
+      letter-spacing: -4px;
+    }
+
+    .step-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--verde);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .step-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--carvao);
+      margin-bottom: 10px;
+    }
+
+    .step-desc {
+      font-size: 14px;
+      color: var(--cinza);
+      line-height: 1.65;
+      font-weight: 500;
+    }
+
+    /* ── RESULTADOS / PROVA SOCIAL ── */
+    .section-prova {
+      padding: 100px 5%;
+      background: var(--verde);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-prova::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.04);
+      pointer-events: none;
+    }
+
+    .section-prova .section-label {
+      color: var(--verde-claro);
+    }
+
+    .section-prova .section-label::before {
+      background: var(--verde-claro);
+    }
+
+    .section-prova .section-title {
+      color: var(--creme);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card-result {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 28px;
+      transition: background 0.2s;
+    }
+
+    .card-result:hover {
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    .card-stars {
+      color: var(--ocre-claro);
+      font-size: 14px;
+      margin-bottom: 14px;
+      letter-spacing: 2px;
+    }
+
+    .card-quote {
+      font-size: 15px;
+      color: var(--creme);
+      line-height: 1.7;
+      font-weight: 500;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    .card-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .author-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      background: var(--verde-claro);
+      color: var(--verde);
+      flex-shrink: 0;
+    }
+
+    .author-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--creme);
+    }
+
+    .author-city {
+      font-size: 11px;
+      color: rgba(240, 239, 235, 0.5);
+    }
+
+    /* ── PLANOS ── */
+    .section-planos {
+      padding: 100px 5%;
+      background: var(--creme);
+    }
+
+    .planos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .plano {
+      border-radius: 24px;
+      padding: 40px 36px;
+      position: relative;
+    }
+
+    .plano-free {
+      background: var(--branco);
+      border: 2px solid var(--creme-escuro);
+    }
+
+    .plano-pago {
+      background: var(--verde);
+      border: 2px solid var(--verde);
+    }
+
+    .plano-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ocre);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 16px;
+      border-radius: 100px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .plano-nome {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .plano-free .plano-nome {
+      color: var(--cinza);
+    }
+
+    .plano-pago .plano-nome {
+      color: rgba(240, 239, 235, 0.6);
+    }
+
+    .plano-preco {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 52px;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .plano-free .plano-preco {
+      color: var(--carvao);
+    }
+
+    .plano-pago .plano-preco {
+      color: var(--creme);
+    }
+
+    .plano-periodo {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 28px;
+    }
+
+    .plano-free .plano-periodo {
+      color: var(--cinza);
+    }
+
+    .plano-pago .plano-periodo {
+      color: rgba(240, 239, 235, 0.6);
+    }
+
+    .plano-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .plano-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .plano-free .plano-item {
+      color: var(--carvao);
+    }
+
+    .plano-pago .plano-item {
+      color: var(--creme);
+    }
+
+    .plano-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .plano-free .plano-check {
+      background: var(--verde-claro);
+    }
+
+    .plano-pago .plano-check {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-plano-free {
+      width: 100%;
+      padding: 14px;
+      border-radius: 100px;
+      border: 2px solid var(--verde);
+      background: transparent;
+      color: var(--verde);
+      font-family: 'Nunito', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-plano-free:hover {
+      background: var(--verde);
+      color: var(--creme);
+    }
+
+    .btn-plano-pago {
+      width: 100%;
+      padding: 14px;
+      border-radius: 100px;
+      border: 2px solid var(--creme);
+      background: var(--creme);
+      color: var(--verde);
+      font-family: 'Nunito', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-plano-pago:hover {
+      background: transparent;
+      color: var(--creme);
+    }
+
+    /* ── FAQ ── */
+    .section-faq {
+      padding: 100px 5%;
+      background: var(--branco);
+      max-width: 760px;
+      margin: 0 auto;
+      padding-left: max(5%, calc((100vw - 760px) / 2));
+      padding-right: max(5%, calc((100vw - 760px) / 2));
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--creme-escuro);
+    }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 22px 0;
+      font-family: 'Nunito', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--carvao);
+      text-align: left;
+    }
+
+    .faq-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--verde-claro);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, transform 0.25s;
+    }
+
+    .faq-icon svg {
+      transition: transform 0.25s;
+    }
+
+    .faq-item.open .faq-icon {
+      background: var(--verde);
+    }
+
+    .faq-item.open .faq-icon svg {
+      transform: rotate(45deg);
+    }
+
+    .faq-a {
+      font-size: 14px;
+      color: var(--cinza);
+      line-height: 1.75;
+      font-weight: 500;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 200px;
+      padding-bottom: 20px;
+    }
+
+    /* ── CTA FINAL ── */
+    .section-cta {
+      padding: 100px 5%;
+      background: var(--creme);
+      text-align: center;
+    }
+
+    .cta-box {
+      background: var(--verde);
+      border-radius: 32px;
+      padding: 72px 48px;
+      max-width: 720px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-box::before {
+      content: 'Reformei';
+      position: absolute;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 180px;
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.04);
+      bottom: -40px;
+      right: -20px;
+      letter-spacing: -8px;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .cta-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(32px, 4vw, 50px);
+      font-weight: 700;
+      color: var(--creme);
+      line-height: 1.15;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-title em {
+      font-style: italic;
+    }
+
+    .cta-sub {
+      font-size: 16px;
+      color: rgba(240, 239, 235, 0.65);
+      line-height: 1.65;
+      margin-bottom: 36px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-gratis {
+      font-size: 12px;
+      color: rgba(240, 239, 235, 0.45);
+      margin-top: 16px;
+      font-weight: 600;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--carvao);
+      padding: 48px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--creme);
+      letter-spacing: -0.5px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(240, 239, 235, 0.4);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--creme);
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: rgba(240, 239, 235, 0.3);
+      font-weight: 500;
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── ANIMAÇÕES ── */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* ── RESPONSIVO ── */
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding-top: 100px;
+      }
+
+      .hero-visual {
+        max-height: 380px;
+      }
+
+      .hero::before {
+        display: none;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .planos-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <span class="nav-wordmark">Reformei</span>
+      <svg width="20" height="30" viewBox="0 0 20 30" fill="none" style="margin-left:2px; margin-top:2px;">
+        <rect x="1" y="1" width="18" height="28" rx="5" fill="none" stroke="#1A6358" stroke-width="2" />
+        <rect x="6" y="1" width="8" height="3" rx="1.5" fill="#1A6358" />
+        <path d="M4 13 L10 8 L16 13" stroke="#1A6358" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+          fill="none" />
+        <rect x="4" y="13" width="12" height="8" rx="1" fill="none" stroke="#1A6358" stroke-width="1.8" />
+        <rect x="8" y="17" width="4" height="4" rx="0.8" fill="#1A6358" />
+      </svg>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#como-funciona">Como funciona</a></li>
+      <li><a href="#planos">Planos</a></li>
+      <li><a href="#faq">Dúvidas</a></li>
+      <li><a href="https://renovei-ia.vercel.app/login" class="nav-cta">Começar grátis</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Novo · Design com IA
+      </div>
+      <h1 class="hero-title">
+        Seu ambiente,<br>
+        <em>reformado em segundos.</em>
+      </h1>
+      <p class="hero-sub">
+        Tire uma foto de qualquer cômodo e veja como ele ficaria com outro estilo. Sem obra, sem arquiteto, sem custo.
+      </p>
+      <div class="hero-actions">
+        <a href="https://renovei-ia.vercel.app/login" class="btn-primary">
+          Experimentar grátis
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8H13M9 4L13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </a>
+        <a href="#como-funciona" class="btn-secondary">
+          Ver como funciona
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2 7H12M8 3L12 7L8 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+      <div class="hero-trust">
+        <span class="stars">★★★★★</span>
+        <span>+2.400 ambientes transformados este mês</span>
+      </div>
+    </div>
+
+    <!-- SLIDER ANTES / DEPOIS -->
+    <div class="hero-visual" id="slider">
+      <!-- BEFORE -->
+      <img src="depois.png" alt="Antes" class="before-img">
+
+      <!-- AFTER (clipped) -->
+      <div class="after-clip" id="afterClip">
+        <img src="antes.jpeg" alt="Depois" class="after-img">
+      </div>
+      <!-- Labels -->
+      <div class="before-label">Antes</div>
+      <div class="after-label">Depois</div>
+      <!-- Handle -->
+      <div class="slider-track" id="sliderTrack">
+        <div class="slider-handle">
+          <div class="slider-arrows">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <path d="M11 4L6 9L11 14" stroke="#1A6358" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <path d="M7 4L12 9L7 14" stroke="#1A6358" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section class="section-como" id="como-funciona">
+    <div class="reveal">
+      <div class="section-label">Como funciona</div>
+      <h2 class="section-title">Três passos.<br>Resultado imediato.</h2>
+      <p class="section-sub">Sem cadastro longo, sem conhecimento técnico. Só você, sua foto e a IA.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal" style="transition-delay: 0.05s">
+        <div class="step-number">01</div>
+        <div class="step-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="5" width="20" height="15" rx="3" stroke="#F0EFEB" stroke-width="1.8" />
+            <circle cx="12" cy="12" r="4" stroke="#F0EFEB" stroke-width="1.8" />
+            <path d="M8 5V3M16 5V3" stroke="#F0EFEB" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="step-title">Fotografe o ambiente</div>
+        <p class="step-desc">Abra o app e tire uma foto de qualquer cômodo da sua casa. Sala, quarto, cozinha — qualquer
+          um.</p>
+      </div>
+
+      <div class="step reveal" style="transition-delay: 0.12s">
+        <div class="step-number">02</div>
+        <div class="step-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3L14.5 9H21L16 13L18 19L12 15L6 19L8 13L3 9H9.5L12 3Z" stroke="#F0EFEB" stroke-width="1.8"
+              stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="step-title">Escolha um estilo</div>
+        <p class="step-desc">Selecione entre Moderno, Minimalista, Rústico, Escandinavo ou Boho. A IA faz o resto.</p>
+      </div>
+
+      <div class="step reveal" style="transition-delay: 0.2s">
+        <div class="step-number">03</div>
+        <div class="step-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L15 9H22L16.5 13.5L18.5 21L12 16.5L5.5 21L7.5 13.5L2 9H9L12 2Z" fill="#F0EFEB" opacity="0.3"
+              stroke="#F0EFEB" stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M8 12L11 15L16 9" stroke="#F0EFEB" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="step-title">Veja a transformação</div>
+        <p class="step-desc">Em segundos, seu ambiente aparece completamente renovado. Compare, salve e compartilhe.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROVA SOCIAL -->
+  <section class="section-prova">
+    <div class="reveal">
+      <div class="section-label">Resultados reais</div>
+      <h2 class="section-title" style="margin-bottom: 48px;">Quem reformou,<br><em
+          style="color: var(--verde-claro);">amou.</em></h2>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card-result reveal" style="transition-delay:0.05s">
+        <div class="card-stars">★★★★★</div>
+        <p class="card-quote">"Mostrei o resultado pro meu marido e ele ficou sem acreditar que era o nosso quarto. Em
+          30 segundos, do nada."</p>
+        <div class="card-author">
+          <div class="author-avatar">A</div>
+          <div>
+            <div class="author-name">Ana Paula</div>
+            <div class="author-city">São Paulo, SP</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-result reveal" style="transition-delay:0.12s">
+        <div class="card-stars">★★★★★</div>
+        <p class="card-quote">"Uso pra apresentar ideias de decoração pros meus clientes antes de comprar qualquer
+          coisa. Economizei muito tempo."</p>
+        <div class="card-author">
+          <div class="author-avatar">C</div>
+          <div>
+            <div class="author-name">Carla Mendes</div>
+            <div class="author-city">Belo Horizonte, MG</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-result reveal" style="transition-delay:0.2s">
+        <div class="card-stars">★★★★★</div>
+        <p class="card-quote">"Postei o antes e depois no Instagram e viralizou. Todo mundo perguntando como fiz.
+          Recomendo demais!"</p>
+        <div class="card-author">
+          <div class="author-avatar">J</div>
+          <div>
+            <div class="author-name">Juliana Costa</div>
+            <div class="author-city">Curitiba, PR</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANOS -->
+  <section class="section-planos" id="planos">
+    <div style="text-align:center;" class="reveal">
+      <div class="section-label" style="justify-content:center;">Planos</div>
+      <h2 class="section-title">Comece grátis,<br>evolua quando quiser.</h2>
+      <p class="section-sub" style="margin: 0 auto 52px; text-align:center;">Sem cartão de crédito para começar.</p>
+    </div>
+
+    <div class="planos-grid reveal">
+      <div class="plano plano-free">
+        <div class="plano-nome">Plano gratuito</div>
+        <div class="plano-preco">R$ 0</div>
+        <div class="plano-periodo">para sempre</div>
+        <ul class="plano-items">
+          <li class="plano-item">
+            <span class="plano-check">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                <path d="M2 5L4.5 7.5L8 3" stroke="#1A6358" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </span>
+            5 gerações por dia
+          </li>
+          <li class="plano-item">
+            <span class="plano-check">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                <path d="M2 5L4.5 7.5L8 3" stroke="#1A6358" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </span>
+            5 estilos disponíveis
+          </li>
+          <li class="plano-item">
+            <span class="plano-check">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                <path d="M2 5L4.5 7.5L8 3" stroke="#1A6358" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </span>
+            Exportação padrão
+          </li>
+          <li class="plano-item">
+            <span class="plano-check">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                <path d="M2 5L4.5 7.5L8 3" stroke="#1A6358" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </span>
+            Com marca d'água
+          </li>
+        </ul>
+        <a href="https://renovei-ia.vercel.app/login" class="btn-plano-free" style="text-decoration:none; display:block; text-align:center;">Começar grátis</a>
+      </div>
+
+      <div class="plano plano-pago">
+        <div class="plano-badge">Mais popular</div>
+        <div class="plano-nome">Plano mensal</div>
+        <div class="plano-preco">R$ 7,99</div>
+        <div class="plano-periodo">por mês · cancele quando quiser</div>
+        <ul class="plano-items">
+          <li class="plano-item">
+            <span class="plano-check">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                <path d="M2 5L4.5 7.5L8 3" stroke="#F0EFEB" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </span>
+            Gerações ilimitadas
+          </li>
+          <li class="plano-item">
+            <span class="plano-check">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                <path d="M2 5L4.5 7.5L8 3" stroke="#F0EFEB" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </span>
+            Todos os estilos
+          </li>
+          <li class="plano-item">
+            <span class="plano-check">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                <path d="M2 5L4.5 7.5L8 3" stroke="#F0EFEB" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </span>
+            Sem marca d'água
+          </li>
+          <li class="plano-item">
+            <span class="plano-check">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                <path d="M2 5L4.5 7.5L8 3" stroke="#F0EFEB" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </span>
+            Exportação em alta resolução
+          </li>
+        </ul>
+        <a href="https://renovei-ia.vercel.app/login" class="btn-plano-pago" style="text-decoration:none; display:block; text-align:center;">Assinar por R$ 7,99/mês</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section-faq" id="faq">
+    <div class="reveal">
+      <div class="section-label">Dúvidas frequentes</div>
+      <h2 class="section-title" style="margin-bottom: 48px;">Perguntas<br>e respostas.</h2>
+    </div>
+
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Preciso ter conhecimento de decoração para usar?
+          <span class="faq-icon">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <path d="M6 2V10M2 6H10" stroke="#1A6358" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </span>
+        </button>
+        <div class="faq-a">Não. O Reformei foi feito para qualquer pessoa. Você só precisa tirar uma foto do ambiente e
+          escolher um estilo. A IA cuida de todo o resto.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Quanto tempo leva para gerar o resultado?
+          <span class="faq-icon">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <path d="M6 2V10M2 6H10" stroke="#1A6358" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </span>
+        </button>
+        <div class="faq-a">Em geral entre 15 e 30 segundos. A IA processa a sua foto e entrega o resultado reformado
+          direto na tela, sem espera longa.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Posso cancelar o plano a qualquer momento?
+          <span class="faq-icon">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <path d="M6 2V10M2 6H10" stroke="#1A6358" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </span>
+        </button>
+        <div class="faq-a">Sim. O cancelamento é feito em um clique, sem burocracia. Você continua com acesso até o fim
+          do período pago.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Os resultados são realistas?
+          <span class="faq-icon">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <path d="M6 2V10M2 6H10" stroke="#1A6358" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </span>
+        </button>
+        <div class="faq-a">A IA gera visualizações de alta qualidade que mostram como o ambiente ficaria com o estilo
+          escolhido. Quanto melhor a foto, mais realista o resultado.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Posso usar as imagens geradas nas redes sociais?
+          <span class="faq-icon">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <path d="M6 2V10M2 6H10" stroke="#1A6358" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </span>
+        </button>
+        <div class="faq-a">Sim! As imagens geradas são suas. No plano pago, você exporta sem marca d'água em alta
+          resolução — perfeita para posts e stories.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="section-cta">
+    <div class="cta-box reveal">
+      <h2 class="cta-title">Pronta para ver<br><em>como fica o seu?</em></h2>
+      <p class="cta-sub">Junte-se a milhares de brasileiras que já transformaram seus ambientes com o Reformei.</p>
+      <a href="https://renovei-ia.vercel.app/login" class="btn-primary" style="display:inline-flex; position:relative; z-index:1;">
+        Começar agora — é grátis
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8H13M9 4L13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </a>
+      <p class="cta-gratis">Sem cartão de crédito · Cancele quando quiser</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <div class="footer-logo">Reformei.AI</div>
+      <div style="font-size:11px; color:rgba(240,239,235,0.25); margin-top:4px; font-weight:500;">Design de interiores
+        com inteligência artificial</div>
+    </div>
+    <ul class="footer-links">
+      <li><a href="#">Termos de uso</a></li>
+      <li><a href="#">Privacidade</a></li>
+      <li><a href="#">Contato</a></li>
+      <li><a href="#">Instagram</a></li>
+    </ul>
+    <div class="footer-copy">© 2025 Reformei.AI</div>
+  </footer>
+
+  <script>
+    /* ── SLIDER ANTES/DEPOIS ── */
+    const slider = document.getElementById('slider');
+    const afterClip = document.getElementById('afterClip');
+    const sliderTrack = document.getElementById('sliderTrack');
+    let isDragging = false;
+    let autoAnimDone = false;
+
+    function setSliderPos(pct) {
+      pct = Math.max(5, Math.min(95, pct));
+      afterClip.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+      sliderTrack.style.left = pct + '%';
+    }
+
+    /* auto-animate on load */
+    setTimeout(() => {
+      let start = null;
+      const from = 50, to = 30, dur = 900;
+      function step(ts) {
+        if (!start) start = ts;
+        const p = Math.min((ts - start) / dur, 1);
+        const ease = 1 - Math.pow(1 - p, 3);
+        setSliderPos(from + (to - from) * ease);
+        if (p < 1) requestAnimationFrame(step);
+        else {
+          setTimeout(() => {
+            let s2 = null;
+            function step2(ts) {
+              if (!s2) s2 = ts;
+              const p2 = Math.min((ts - s2) / 700, 1);
+              const ease2 = 1 - Math.pow(1 - p2, 3);
+              setSliderPos(30 + (50 - 30) * ease2);
+              if (p2 < 1) requestAnimationFrame(step2);
+            }
+            requestAnimationFrame(step2);
+          }, 500);
+        }
+      }
+      requestAnimationFrame(step);
+    }, 800);
+
+    function getPos(e, el) {
+      const rect = el.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      return ((clientX - rect.left) / rect.width) * 100;
+    }
+
+    slider.addEventListener('mousedown', e => { isDragging = true; setSliderPos(getPos(e, slider)); });
+    slider.addEventListener('touchstart', e => { isDragging = true; setSliderPos(getPos(e, slider)); }, { passive: true });
+    window.addEventListener('mousemove', e => { if (isDragging) setSliderPos(getPos(e, slider)); });
+    window.addEventListener('touchmove', e => { if (isDragging) setSliderPos(getPos(e, slider)); }, { passive: true });
+    window.addEventListener('mouseup', () => isDragging = false);
+    window.addEventListener('touchend', () => isDragging = false);
+
+    /* ── SCROLL REVEAL ── */
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    reveals.forEach(r => obs.observe(r));
+
+    /* ── FAQ ── */
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    /* ── SCROLL INDICATOR NO NAV ── */
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      nav.style.boxShadow = window.scrollY > 20 ? '0 2px 20px rgba(0,0,0,0.06)' : 'none';
+    });
+  </script>
+</body>
+
+</html>
