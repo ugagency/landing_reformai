@@ -568,9 +568,9 @@
 
     .planos-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 20px;
-      max-width: 780px;
+      max-width: 1100px;
       margin: 0 auto;
     }
 
@@ -1177,10 +1177,12 @@
     </div>
 
     <div class="planos-grid reveal">
+      <!-- GRATUITO -->
       <div class="plano plano-free">
-        <div class="plano-nome">Plano gratuito</div>
+        <div class="plano-nome">Gratuito</div>
         <div class="plano-preco">R$ 0</div>
-        <div class="plano-periodo">para sempre</div>
+        <div class="plano-periodo">Free</div>
+        <p style="font-size: 13px; color: var(--cinza); margin-bottom: 24px; line-height: 1.5;">Experimenta, vive o momento mágico, forma o hábito.</p>
         <ul class="plano-items">
           <li class="plano-item">
             <span class="plano-check">
@@ -1189,7 +1191,7 @@
                   stroke-linejoin="round" />
               </svg>
             </span>
-            5 gerações por dia
+            5 gerações / dia
           </li>
           <li class="plano-item">
             <span class="plano-check">
@@ -1198,35 +1200,31 @@
                   stroke-linejoin="round" />
               </svg>
             </span>
-            5 estilos disponíveis
+            3 estilos básicos
           </li>
-          <li class="plano-item">
-            <span class="plano-check">
-              <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-                <path d="M2 5L4.5 7.5L8 3" stroke="#1A6358" stroke-width="1.5" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </span>
-            Exportação padrão
-          </li>
-          <li class="plano-item">
-            <span class="plano-check">
-              <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-                <path d="M2 5L4.5 7.5L8 3" stroke="#1A6358" stroke-width="1.5" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </span>
+          <li class="plano-item" style="opacity: 0.6;">
+            <span style="width: 18px; text-align: center;">–</span>
             Com marca d'água
           </li>
+          <li class="plano-item" style="opacity: 0.6;">
+            <span style="width: 18px; text-align: center;">–</span>
+            Exportação padrão
+          </li>
+          <li class="plano-item" style="opacity: 0.6;">
+            <span style="width: 18px; text-align: center;">–</span>
+            Pacotes avulsos disponíveis
+          </li>
         </ul>
-        <a href="https://renovei-ia.vercel.app/login" class="btn-plano-free" style="text-decoration:none; display:block; text-align:center;">Começar grátis</a>
+        <a href="https://renovei-ia.vercel.app/login" class="btn-plano-free" style="text-decoration:none; display:block; text-align:center;">Começar agora</a>
       </div>
 
+      <!-- ESSENCIAL -->
       <div class="plano plano-pago">
         <div class="plano-badge">Mais popular</div>
-        <div class="plano-nome">Plano mensal</div>
-        <div class="plano-preco">R$ 7,99</div>
-        <div class="plano-periodo">por mês · cancele quando quiser</div>
+        <div class="plano-nome">Essencial</div>
+        <div class="plano-preco">R$ 9,90</div>
+        <div class="plano-periodo">por mês</div>
+        <p style="font-size: 13px; color: rgba(240, 239, 235, 0.7); margin-bottom: 24px; line-height: 1.5;">Para quem usa com frequência e quer resultado sem limitação visual.</p>
         <ul class="plano-items">
           <li class="plano-item">
             <span class="plano-check">
@@ -1235,7 +1233,7 @@
                   stroke-linejoin="round" />
               </svg>
             </span>
-            Gerações ilimitadas
+            15 gerações / dia
           </li>
           <li class="plano-item">
             <span class="plano-check">
@@ -1244,7 +1242,7 @@
                   stroke-linejoin="round" />
               </svg>
             </span>
-            Todos os estilos
+            8 estilos disponíveis
           </li>
           <li class="plano-item">
             <span class="plano-check">
@@ -1262,10 +1260,76 @@
                   stroke-linejoin="round" />
               </svg>
             </span>
-            Exportação em alta resolução
+            Alta resolução
+          </li>
+          <li class="plano-item">
+            <span class="plano-check">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                <path d="M2 5L4.5 7.5L8 3" stroke="#F0EFEB" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </span>
+            Pacotes avulsos disponíveis
           </li>
         </ul>
-        <a href="https://renovei-ia.vercel.app/login" class="btn-plano-pago" style="text-decoration:none; display:block; text-align:center;">Assinar por R$ 7,99/mês</a>
+        <a href="https://renovei-ia.vercel.app/login" class="btn-plano-pago" style="text-decoration:none; display:block; text-align:center;">Assinar Agora</a>
+      </div>
+
+      <!-- PRO -->
+      <div class="plano plano-free" style="background: var(--verde-claro); border-color: var(--verde-medio);">
+        <div class="plano-badge" style="background: var(--verde);">Premium</div>
+        <div class="plano-nome">Pro</div>
+        <div class="plano-preco">R$ 19,90</div>
+        <div class="plano-periodo">por mês</div>
+        <p style="font-size: 13px; color: var(--cinza); margin-bottom: 24px; line-height: 1.5;">Para quem quer o máximo — e está a um passo da Ambient.AI.</p>
+        <ul class="plano-items">
+          <li class="plano-item">
+            <span class="plano-check">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                <path d="M2 5L4.5 7.5L8 3" stroke="#1A6358" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </span>
+            Gerações ilimitadas
+          </li>
+          <li class="plano-item">
+            <span class="plano-check">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                <path d="M2 5L4.5 7.5L8 3" stroke="#1A6358" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </span>
+            Todos os estilos (15+)
+          </li>
+          <li class="plano-item">
+            <span class="plano-check">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                <path d="M2 5L4.5 7.5L8 3" stroke="#1A6358" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </span>
+            Sem marca d'água
+          </li>
+          <li class="plano-item">
+            <span class="plano-check">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                <path d="M2 5L4.5 7.5L8 3" stroke="#1A6358" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </span>
+            Ultra HD
+          </li>
+          <li class="plano-item">
+            <span class="plano-check">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                <path d="M2 5L4.5 7.5L8 3" stroke="#1A6358" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </span>
+            Histórico completo salvo
+          </li>
+        </ul>
+        <a href="https://renovei-ia.vercel.app/login" class="btn-plano-free" style="text-decoration:none; display:block; text-align:center;">Assinar Pro</a>
       </div>
     </div>
   </section>
